@@ -25,9 +25,6 @@ var Chiado []byte
 //go:embed hoodi.toml
 var Hoodi []byte
 
-//go:embed arb-sepolia.toml
-var ArbSepolia []byte
-
 type SnapshotSource int
 
 const (
@@ -53,12 +50,11 @@ func LoadSnapshots(ctx context.Context, source SnapshotSource, branch string) (e
 	// https://github.com/erigontech/erigon/pull/16111.
 	//log.Info("Loading remote snapshot hashes")
 	var (
-		mainnetUrl    = getURLByChain(source, "mainnet", branch)
-		sepoliaUrl    = getURLByChain(source, "sepolia", branch)
-		gnosisUrl     = getURLByChain(source, "gnosis", branch)
-		chiadoUrl     = getURLByChain(source, "chiado", branch)
-		hoodiUrl      = getURLByChain(source, "hoodi", branch)
-		arbSepoliaUrl = getURLByChain(source, "arb-sepolia", branch)
+		mainnetUrl = getURLByChain(source, "mainnet", branch)
+		sepoliaUrl = getURLByChain(source, "sepolia", branch)
+		gnosisUrl  = getURLByChain(source, "gnosis", branch)
+		chiadoUrl  = getURLByChain(source, "chiado", branch)
+		hoodiUrl   = getURLByChain(source, "hoodi", branch)
 	)
 	var hashes []byte
 	// Try to fetch the latest snapshot hashes from the web
@@ -86,11 +82,6 @@ func LoadSnapshots(ctx context.Context, source SnapshotSource, branch string) (e
 		return
 	}
 	Hoodi = hashes
-
-	if hashes, err = fetchSnapshotHashes(ctx, source, arbSepoliaUrl); err != nil {
-		return
-	}
-	ArbSepolia = hashes
 
 	return nil
 }
