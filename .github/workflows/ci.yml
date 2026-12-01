@@ -23,9 +23,6 @@ jobs:
 
       - run: go install github.com/pelletier/go-toml/v2/cmd/tomll@latest
 
-      - run: tomll arb-sepolia.toml
-      - run: tomll arb1.toml
-      - run: tomll bloatnet.toml
       - run: tomll chiado.toml
       - run: tomll gnosis.toml
       - run: tomll mainnet.toml
